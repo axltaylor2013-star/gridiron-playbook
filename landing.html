@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GridIron Playbook — Free Play Designer for Football Coaches</title>
+<meta name="description" content="Free football play designer with animated routes, roster manager, game plan builder, printable play cards and wristbands. Works on any device, no account needed.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="icon" href="icon-192.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif;background:#0d0d0d;color:#e0e0e0;overflow-x:hidden;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(139,0,0,0.15),transparent 70%);pointer-events:none;}
+.hero-badge{display:inline-block;padding:6px 16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:20px;font-size:12px;font-weight:600;color:#888;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px;}
+.hero h1{font-size:clamp(36px,6vw,64px);font-weight:900;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,#fff 0%,#ccc 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,#ff6b6b,#ffa500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero p{font-size:clamp(16px,2.5vw,20px);color:#888;max-width:600px;line-height:1.6;margin-bottom:32px;}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;background:linear-gradient(135deg,#8b0000,#cc2222);color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;transition:all 0.2s;box-shadow:0 4px 20px rgba(139,0,0,0.4);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(139,0,0,0.5);}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;background:rgba(255,255,255,0.06);color:#ccc;border:1px solid rgba(255,255,255,0.15);border-radius:10px;font-size:17px;font-weight:600;cursor:pointer;text-decoration:none;transition:all 0.2s;}
+.btn-secondary:hover{background:rgba(255,255,255,0.12);color:#fff;}
+.hero-note{margin-top:16px;font-size:13px;color:#555;}
+
+/* FEATURES */
+.features{padding:80px 20px;max-width:1100px;margin:0 auto;}
+.features h2{text-align:center;font-size:clamp(24px,4vw,36px);font-weight:800;margin-bottom:12px;}
+.features .sub{text-align:center;font-size:16px;color:#666;margin-bottom:48px;}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.feat-card{background:#161616;border:1px solid #222;border-radius:12px;padding:24px;transition:all 0.2s;}
+.feat-card:hover{border-color:#444;transform:translateY(-2px);}
+.feat-icon{font-size:28px;margin-bottom:12px;}
+.feat-card h3{font-size:16px;font-weight:700;margin-bottom:8px;color:#fff;}
+.feat-card p{font-size:14px;color:#888;line-height:1.5;}
+
+/* HOW IT WORKS */
+.how{padding:80px 20px;background:#0a0a0a;}
+.how-inner{max-width:800px;margin:0 auto;text-align:center;}
+.how h2{font-size:clamp(24px,4vw,36px);font-weight:800;margin-bottom:48px;}
+.steps{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;}
+.step{flex:1;min-width:200px;max-width:240px;}
+.step-num{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#8b0000,#cc2222);color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+.step h3{font-size:15px;font-weight:700;margin-bottom:6px;color:#fff;}
+.step p{font-size:13px;color:#777;line-height:1.5;}
+
+/* USE CASES */
+.usecases{padding:80px 20px;max-width:1100px;margin:0 auto;}
+.usecases h2{text-align:center;font-size:clamp(24px,4vw,36px);font-weight:800;margin-bottom:12px;}
+.usecases .sub{text-align:center;font-size:16px;color:#666;margin-bottom:48px;}
+.uc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+.uc-card{background:#161616;border:1px solid #222;border-radius:10px;padding:20px;text-align:center;}
+.uc-card .emoji{font-size:36px;margin-bottom:10px;}
+.uc-card h3{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;}
+.uc-card p{font-size:12px;color:#777;}
+
+/* CTA */
+.cta{padding:80px 20px;text-align:center;background:linear-gradient(180deg,#0a0a0a,#0d0d0d);}
+.cta h2{font-size:clamp(24px,4vw,36px);font-weight:800;margin-bottom:12px;}
+.cta p{font-size:16px;color:#777;margin-bottom:28px;}
+
+/* FOOTER */
+.footer{padding:40px 20px;text-align:center;border-top:1px solid #1a1a1a;font-size:12px;color:#444;}
+.footer a{color:#666;text-decoration:none;}
+.footer a:hover{color:#999;}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-badge">Free &bull; No Account Needed &bull; Works Offline</div>
+  <h1>The Playbook App<br>Built for <em>Real Coaches</em></h1>
+  <p>Design plays with animated routes, manage your roster, build game plans, and print play cards and wristbands — all from your phone, tablet, or computer.</p>
+  <div class="hero-cta">
+    <a href="index.html" class="btn-primary">🏈 Open Playbook — Free</a>
+    <a href="#features" class="btn-secondary">See Features</a>
+  </div>
+  <div class="hero-note">No download required. Your data stays on your device.</div>
+</section>
+
+<section class="features" id="features">
+  <h2>Everything a Coach Needs</h2>
+  <div class="sub">One app. Every tool. Zero cost.</div>
+  <div class="feat-grid">
+    <div class="feat-card">
+      <div class="feat-icon">✏️</div>
+      <h3>Play Designer</h3>
+      <p>Full-field canvas with drag-and-drop players. Draw pass routes, run paths, and handoff options. Supports 11v11, 7v7, 6v6, and 5v5.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">►️</div>
+      <h3>Animated Playback</h3>
+      <p>Watch your plays come alive with smooth animation. Adjustable speed, scrubbing, and a football that follows the ball carrier.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📋</div>
+      <h3>Roster Manager</h3>
+      <p>Track every player — number, name, position, grade, height, weight. Search, sort, and export to CSV.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📊</div>
+      <h3>Game Plan Builder</h3>
+      <p>Organize plays by situation — openers, red zone, goal line, 3rd down. Add notes and print clean game sheets.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🖨️</div>
+      <h3>Play Cards</h3>
+      <p>Auto-generated 8-play cards sized for printing. Each card shows the play name and a clean mini-field diagram.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📎</div>
+      <h3>Wristband Generator</h3>
+      <p>Print wristband-sized play sheets. Customizable columns, numbered plays, and cut-along-lines formatting.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🎨</div>
+      <h3>Your Team, Your Colors</h3>
+      <p>Set your team name and colors on first launch. The entire app — field, cards, exports — uses your branding.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">💾</div>
+      <h3>Export & Import</h3>
+      <p>Back up your entire playbook as a single JSON file. Import on any device — phone, tablet, desktop, Android.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📱</div>
+      <h3>Works Everywhere</h3>
+      <p>Installable as a home-screen app on iOS and Android. Works offline. Responsive design from phone to desktop.</p>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="how-inner">
+    <h2>Up and Running in 60 Seconds</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Enter Your Team</h3>
+        <p>Type your team name and pick your colors. That's it — the whole app customizes itself.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Design Plays</h3>
+        <p>Load a formation, draw routes, save plays. Build your whole playbook from scratch or import an existing one.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Print & Share</h3>
+        <p>Generate play cards for the sideline, wristbands for players, and game plan sheets for your staff.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="usecases">
+  <h2>Built for Every Level</h2>
+  <div class="sub">From youth flag to varsity tackle</div>
+  <div class="uc-grid">
+    <div class="uc-card">
+      <div class="emoji">🏁</div>
+      <h3>Youth Flag Football</h3>
+      <p>5v5, 6v6, 7v7 formations built in. Simple enough for first-year coaches.</p>
+    </div>
+    <div class="uc-card">
+      <div class="emoji">🏈</div>
+      <h3>Middle School</h3>
+      <p>Transition from flag to tackle. Full 11v11 with real formations and routes.</p>
+    </div>
+    <div class="uc-card">
+      <div class="emoji">🏟️</div>
+      <h3>High School Varsity</h3>
+      <p>Game plan builder, situation categories, and print-ready cards for Friday nights.</p>
+    </div>
+    <div class="uc-card">
+      <div class="emoji">📚</div>
+      <h3>Coaching Clinics</h3>
+      <p>Animated playback makes teaching concepts visual. Export plays to share with staff.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Start Building Your Playbook</h2>
+  <p>Free. No signup. No email. Just football.</p>
+  <a href="index.html" class="btn-primary" style="font-size:19px;padding:16px 40px;">🏈 Launch GridIron Playbook</a>
+</section>
+
+<footer class="footer">
+  <p>GridIron Playbook &copy; 2026 &mdash; Made with ❤️ for football coaches everywhere</p>
+  <p style="margin-top:8px;">
+    <a href="index.html">Open App</a> &bull;
+    <a href="mailto:axltaylor2013@gmail.com">Contact</a>
+  </p>
+</footer>
+
+</body>
+</html>
